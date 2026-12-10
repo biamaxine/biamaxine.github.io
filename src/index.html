@@ -28,6 +28,18 @@
       href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined"
       rel="stylesheet"
     />
+
+    <script>
+      try {
+        const saved = localStorage.getItem('APP_THEME_MODE');
+        const prefersDark = window.matchMedia(
+          '(prefers-color-scheme: dark)',
+        ).matches;
+
+        if (saved === 'light' || (!saved && !prefersDark))
+          document.documentElement.classList.add('light-mode');
+      } catch {}
+    </script>
   </head>
   <body>
     <app-root></app-root>

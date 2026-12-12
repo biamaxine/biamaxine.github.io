@@ -1,16 +1,14 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { MenuComponent } from './shared/components/menu/menu.component';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, MenuComponent],
   selector: 'app-root',
   styleUrl: './app.scss',
   template: `
-    <h1>Hello, {{ title() }}</h1>
-
+    <app-menu />
     <router-outlet />
   `,
 })
-export class App {
-  protected readonly title = signal('app');
-}
+export class App {}

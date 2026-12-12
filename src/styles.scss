@@ -34,9 +34,36 @@ body {
   margin: 0;
   height: 100%;
 
-  @media (prefers-reduced-motion: no-preference) {
-    transition:
-      background-color 0.3s ease-in-out,
-      color 0.3s ease-in-out;
+  &:has(.sidenav:not(.closed)) {
+    overflow: hidden;
   }
+
+  @include mat.toolbar-overrides(
+    (
+      container-background-color: var(--mat-sys-surface-container),
+    )
+  );
+
+  @include mat.button-overrides(
+    (
+      text-label-text-color: var(--mat-sys-on-surface),
+    )
+  );
+
+  @media (prefers-reduced-motion: no-preference) {
+    &,
+    .mat-toolbar,
+    .mat-mdc-button-base,
+    .mat-icon {
+      transition:
+        background-color 0.3s ease-in-out,
+        color 0.3s ease-in-out,
+        border-color 0.3s ease-in-out;
+    }
+  }
+}
+
+span.gap {
+  display: flex;
+  flex: auto;
 }
